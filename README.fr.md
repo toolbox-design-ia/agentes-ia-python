@@ -4,7 +4,7 @@
 
 Dépôt companion de **« Agentes de IA con Python »** (Henry Ramírez Reyes, Toolbox Design), 2e édition.
 
-Un dossier par chapitre, numéroté comme les chapitres. Chaque dossier contient un programme complet qui démarre avec une seule commande, et un README. La 2e édition est en cours d'écriture : les dossiers `01` à `07` (Partie 1) sont prêts, les autres sont en préparation. Le tableau des chapitres se trouve dans le [README espagnol](README.md).
+Un dossier par chapitre, numéroté comme les chapitres. Chaque dossier contient un programme complet qui démarre avec une seule commande, et un README. La 2e édition est en cours d'écriture : les dossiers `01` à `06` (Partie 1) sont prêts, les autres sont en préparation. Le tableau des chapitres se trouve dans le [README espagnol](README.md).
 
 Vous avez la 1re édition ? Son code reste disponible sous l'étiquette [`edicion-1`](https://github.com/toolbox-design-ia/agentes-ia-python/tree/edicion-1).
 

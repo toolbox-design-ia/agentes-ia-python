@@ -4,9 +4,7 @@
 
 Repositorio del libro **«Agentes de IA con Python»** (Henry Ramírez Reyes, Toolbox Design), 2.ª edición.
 
-Aquí está todo el código del libro. Cada capítulo tiene una carpeta con el mismo número. Cada carpeta tiene un programa completo que arranca con un solo comando y un README con los pasos.
-
-**¿Primera vez?** Empieza por [`02_materials/`](02_materials/) y sigue en orden.
+Cada capítulo tiene una carpeta con su número. Cada carpeta contiene un programa completo que arranca con un solo comando y un README con los pasos, la salida esperada y los errores frecuentes. Empieza por [`02_setup/`](02_setup/).
 
 > **¿Tienes la 1.ª edición?** Su código sigue disponible en la etiqueta [`edicion-1`](https://github.com/toolbox-design-ia/agentes-ia-python/tree/edicion-1).
 
@@ -14,26 +12,26 @@ Aquí está todo el código del libro. Cada capítulo tiene una carpeta con el m
 
 | Cap. | Título | Carpeta |
 |---|---|---|
-| 1 | Un chat responde, un agente actúa | [`01_chat_vs_agent/`](01_chat_vs_agent/) |
-| 2 | Descarga los materiales | [`02_materials/`](02_materials/) |
-| 3 | Prepara tu ordenador | [`03_setup/`](03_setup/) |
-| 4 | Tu primera conversación por código | [`04_first_conversation/`](04_first_conversation/) |
-| 5 | Entiende lo que te devuelve (JSON y errores) | [`05_json_and_errors/`](05_json_and_errors/) |
-| 6 | Dale manos: tu primera herramienta | [`06_first_tool/`](06_first_tool/) |
-| 7 | Déjalo trabajar solo: el bucle | [`07_agent_loop/`](07_agent_loop/) |
-| 8 | Herramientas que no se rompen | en preparación |
-| 9 | Que recuerde la conversación | en preparación |
-| 10 | Que recuerde mañana | en preparación |
-| 11 | Que lea tus documentos (RAG I) | en preparación |
-| 12 | Que responda citando la fuente (RAG II) | en preparación |
-| 13 | Conéctalo a todo (MCP) | en preparación |
-| 14 | Qué usar y cuándo | en preparación |
-| 15 | Que no te arruine | en preparación |
-| 16 | Más barato y más firme | en preparación |
-| 17 | Vigílalo | en preparación |
-| 18 | Tu investigador | en preparación |
-| 19 | Tu ayudante de correo | en preparación |
-| 20 | Tu asistente personal | en preparación |
+| 1 | Qué hay dentro de un agente: modelo, herramientas y bucle | [`01_inside_an_agent/`](01_inside_an_agent/) |
+| 2 | El entorno de trabajo: Python, clave de API y repositorio | [`02_setup/`](02_setup/) |
+| 3 | La primera llamada al modelo: mensajes, tokens y errores | [`03_first_call/`](03_first_call/) |
+| 4 | Tool use: cómo el modelo pide ejecutar una función | [`04_tool_use/`](04_tool_use/) |
+| 5 | El bucle del agente en 70 líneas de Python | [`05_agent_loop/`](05_agent_loop/) |
+| 6 | Agente o workflow: cuándo conviene cada uno | [`06_agent_vs_workflow/`](06_agent_vs_workflow/) |
+| 7 | Diseño de herramientas: descripciones, validación y errores | en preparación |
+| 8 | Gestión del contexto: qué ve el modelo en cada llamada | en preparación |
+| 9 | Memoria persistente entre sesiones con SQLite | en preparación |
+| 10 | RAG I: indexar tus documentos | en preparación |
+| 11 | RAG II: responder citando la fuente | en preparación |
+| 12 | MCP: conectar el agente a servicios externos | en preparación |
+| 13 | Los SDK de Anthropic, OpenAI y Google: qué cambia y cuándo usarlos | en preparación |
+| 14 | Evaluación: cómo comprobar que el agente hace bien su trabajo | en preparación |
+| 15 | Costes: tokens, elección de modelo y límites de gasto | en preparación |
+| 16 | Permisos y seguridad: mínimo privilegio, confirmación humana y prompt injection | en preparación |
+| 17 | Observabilidad y despliegue: registros, trazas y ejecución programada | en preparación |
+| 18 | Proyecto 1: agente de investigación web con informe citado | en preparación |
+| 19 | Proyecto 2: agente que clasifica el correo con permisos mínimos | en preparación |
+| 20 | Proyecto 3: asistente personal con servidores MCP propios | en preparación |
 
 ## Un repositorio, tres ediciones
 

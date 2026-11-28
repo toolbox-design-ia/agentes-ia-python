@@ -1,4 +1,4 @@
-# Una herramienta, una sola vuelta: el modelo pide leer un archivo y tu código lo hace.
+# Tool use: el modelo pide ejecutar una función y tu código la ejecuta. Una sola vuelta.
 import os
 import anthropic
 from dotenv import load_dotenv
@@ -8,7 +8,7 @@ client = anthropic.Anthropic()
 MODEL = os.environ["MODEL"]
 
 
-def read_file(path):  # la herramienta: tu código, no el modelo, lee el archivo
+def read_file(path):  # la herramienta es una función tuya: el modelo no lee nada
     with open(path, encoding="utf-8") as file:
         return file.read()
 
@@ -23,10 +23,10 @@ tools = [{
     },
 }]
 
-messages = [{"role": "user", "content": "Lee 06_first_tool/notes.txt y dime qué tengo que hacer el sábado. Responde en texto sencillo, sin negritas."}]
+messages = [{"role": "user", "content": "Lee 04_tool_use/notes.txt y dime qué tengo que hacer el sábado. Responde en texto sencillo, sin negritas."}]
 response = client.messages.create(model=MODEL, max_tokens=500, tools=tools, messages=messages)
 
-if response.stop_reason == "tool_use":  # el modelo pide usar una herramienta
+if response.stop_reason == "tool_use":  # el modelo pide ejecutar una herramienta
     messages.append({"role": "assistant", "content": response.content})
     results = []
     for block in response.content:

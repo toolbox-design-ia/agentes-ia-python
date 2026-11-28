@@ -1,0 +1,27 @@
+Tarea: Mira la carpeta 05_agent_loop/sample_folder y hazme una lista de lo que tengo que hacer esta semana. Indica de qué archivo sale cada cosa. Responde en texto sencillo, sin negritas.
+Paso 1: el modelo pide list_folder(05_agent_loop/sample_folder)
+Paso 2: el modelo pide read_file(05_agent_loop/sample_folder/reunion_lunes.txt)
+Paso 3: el modelo pide read_file(05_agent_loop/sample_folder/tareas.txt)
+Paso 4: el modelo pide read_file(05_agent_loop/sample_folder/ideas.txt)
+Paso 5: el modelo pide read_file(05_agent_loop/sample_folder/viaje_sevilla.txt)
+
+Respuesta final:
+Esta es tu lista para esta semana:
+
+Con fecha concreta:
+- Revisar el contrato antes del jueves (reunion_lunes.txt).
+- Pagar el seguro del coche, que vence el viernes (tareas.txt).
+- Viaje a Sevilla el sábado: tren a las 8:15 desde la estación central y llevar el DNI (viaje_sevilla.txt).
+
+Sin día fijo, pero antes del viaje:
+- Probar la nueva versión de la web y anotar los fallos (reunion_lunes.txt).
+- Imprimir los billetes del viaje a Sevilla (tareas.txt).
+- Comprar la entrada de la catedral de Sevilla (viaje_sevilla.txt).
+- Pedir cita en el dentista (tareas.txt).
+
+Cosas de otras personas:
+- Lucía envía el presupuesto al cliente el miércoles (reunion_lunes.txt). No es tuyo, pero conviene tenerlo presente.
+
+El archivo ideas.txt (aprender a hacer pan, ordenar las fotos, probar un curso de fotografía) no tiene fecha. Lo he dejado fuera porque no parece cosa de esta semana.
+
+Resumen: 6 llamadas al modelo, 5966 tokens en total.
