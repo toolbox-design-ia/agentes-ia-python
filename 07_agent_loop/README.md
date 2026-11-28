@@ -11,47 +11,46 @@ Con el entorno activado, desde la carpeta principal: `python 07_agent_loop/agent
 ## Qué debes ver
 
 ```
-Tarea: Mira la carpeta 07_agent_loop/sample_folder y hazme una lista de lo que tengo que hacer esta semana. Indica de qué archivo sale cada cosa.
+Tarea: Mira la carpeta 07_agent_loop/sample_folder y hazme una lista de lo que tengo que hacer esta semana. Indica de qué archivo sale cada cosa. Responde en texto sencillo, sin negritas.
 Paso 1: el modelo pide list_folder(07_agent_loop/sample_folder)
 Paso 2: el modelo pide read_file(07_agent_loop/sample_folder/reunion_lunes.txt)
-Paso 2: el modelo pide read_file(07_agent_loop/sample_folder/tareas.txt)
-Paso 2: el modelo pide read_file(07_agent_loop/sample_folder/ideas.txt)
-Paso 2: el modelo pide read_file(07_agent_loop/sample_folder/viaje_sevilla.txt)
+Paso 3: el modelo pide read_file(07_agent_loop/sample_folder/tareas.txt)
+Paso 4: el modelo pide read_file(07_agent_loop/sample_folder/ideas.txt)
+Paso 5: el modelo pide read_file(07_agent_loop/sample_folder/viaje_sevilla.txt)
 
 Respuesta final:
-Esta es tu lista para esta semana, ordenada por fecha:
+Esta es tu lista para esta semana, con el archivo de donde sale cada cosa.
 
-**Con fecha**
-- **Antes del jueves:** revisar el contrato. (`reunion_lunes.txt`)
-- **Viernes:** pagar el seguro del coche, que vence ese día. (`tareas.txt`)
-- **Sábado:** viaje a Sevilla. Tren a las 8:15 desde la estación central, y lleva el DNI. El hotel ya está reservado. (`viaje_sevilla.txt`)
+Con fecha:
+- Revisar el contrato antes del jueves (reunion_lunes.txt)
+- Pagar el seguro del coche, que vence el viernes (tareas.txt)
+- Viaje a Sevilla el sábado, con el tren a las 8:15 desde la estación central (viaje_sevilla.txt)
 
-**Sin fecha concreta, pero antes del viaje**
-- Probar la nueva versión de la web y anotar los fallos. Es una tarea de todo el equipo. (`reunion_lunes.txt`)
-- Imprimir los billetes del viaje a Sevilla. (`tareas.txt`)
-- Comprar la entrada de la catedral de Sevilla. (`viaje_sevilla.txt`)
-- Pedir cita en el dentista. (`tareas.txt`)
+Sin fecha concreta:
+- Probar la nueva versión de la web y anotar los fallos (reunion_lunes.txt)
+- Imprimir los billetes del viaje a Sevilla (tareas.txt). Deberías hacerlo antes del sábado.
+- Comprar la entrada de la catedral de Sevilla (viaje_sevilla.txt). También conviene hacerlo antes del sábado.
+- Llevar el DNI al viaje (viaje_sevilla.txt)
+- Pedir cita en el dentista (tareas.txt)
 
-**Para otro momento**
-- `ideas.txt` no tiene nada para esta semana. Son ideas sin fecha: aprender a hacer pan, ordenar las fotos del año pasado y probar un curso de fotografía.
+Lucía envía el presupuesto al cliente el miércoles (reunion_lunes.txt). Es tarea suya, no tuya. Solo tenlo presente por si depende de ti.
 
-**Para estar al tanto:** Lucía envía el presupuesto al cliente el miércoles. No es tarea tuya, pero te puede afectar. (`reunion_lunes.txt`)
-
-Te recomiendo pagar el seguro pronto, antes de que se acerque el viaje, para no tener prisa el viernes.
+El archivo ideas.txt tiene ideas sin fecha, como aprender a hacer pan, ordenar las fotos del año pasado y probar un curso de fotografía. No las he incluido porque no son tareas de esta semana.
 ```
 
-Los pasos pueden variar: el agente decide solo cuántos archivos lee.
+Los pasos pueden variar: el agente decide solo qué archivos lee y en qué orden.
 
 ## Cómo funciona
 
-- Líneas 9–10: `MAX_STEPS` es el **tope de pasos**; `TASK` es la tarea, cámbiala por la tuya.
-- Líneas 13–46: las dos herramientas y su descripción. Si algo no existe, devuelven un texto de error en vez de romperse.
-- Línea 52: el **bucle**. Cada vuelta es una llamada al modelo.
-- Líneas 55–61: si ya no pide herramientas, imprimes su respuesta y terminas.
-- Líneas 63–70: si las pide, las ejecutas, avisas por pantalla y le devuelves los resultados.
-- Líneas 72–73: si se agotan los pasos, avisa y se detiene.
+- Líneas 9–11: `MAX_STEPS` es el **tope de pasos**; `ONE_AT_A_TIME` hace que el modelo pida las herramientas de una en una; `TASK` es la tarea, cámbiala por la tuya.
+- Líneas 14–47: las dos herramientas y su descripción. Si algo no existe, devuelven un texto de error en vez de romperse.
+- Línea 53: el **bucle**. Cada vuelta es una llamada al modelo.
+- Líneas 56–62: si ya no pide herramientas, imprimes su respuesta y terminas.
+- Líneas 64–71: si las pide, las ejecutas, avisas por pantalla y le devuelves los resultados.
+- Líneas 73–74: si se agotan los pasos, avisa y se detiene.
 
 El agente solo lee: no puede escribir ni borrar. Prueba con una carpeta tuya.
+
 ## Si falla
 
 1. **«Error: no existe la carpeta…»**: no estás en la carpeta principal.

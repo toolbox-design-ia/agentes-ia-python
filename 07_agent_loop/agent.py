@@ -7,7 +7,8 @@ load_dotenv()
 client = anthropic.Anthropic()
 MODEL = os.environ["MODEL"]
 MAX_STEPS = 8  # tope de pasos: así el agente nunca da vueltas sin fin
-TASK = "Mira la carpeta 07_agent_loop/sample_folder y hazme una lista de lo que tengo que hacer esta semana. Indica de qué archivo sale cada cosa."
+ONE_AT_A_TIME = {"type": "auto", "disable_parallel_tool_use": True}  # que pida las herramientas de una en una
+TASK = "Mira la carpeta 07_agent_loop/sample_folder y hazme una lista de lo que tengo que hacer esta semana. Indica de qué archivo sale cada cosa. Responde en texto sencillo, sin negritas."
 
 
 def list_folder(path):  # herramienta 1: ver qué archivos hay
@@ -50,7 +51,7 @@ print("Tarea:", TASK)
 finished = False
 
 for step in range(1, MAX_STEPS + 1):  # el bucle
-    response = client.messages.create(model=MODEL, max_tokens=1000, tools=tools, messages=messages)
+    response = client.messages.create(model=MODEL, max_tokens=1000, tools=tools, tool_choice=ONE_AT_A_TIME, messages=messages)
 
     if response.stop_reason != "tool_use":  # ya no pide nada: terminó
         print("\nRespuesta final:")

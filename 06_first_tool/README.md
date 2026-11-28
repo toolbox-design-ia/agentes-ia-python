@@ -16,14 +16,9 @@ python 06_first_tool/one_tool.py
 
 ```
 El modelo pide leer: 06_first_tool/notes.txt
-Respuesta final: El sábado es la fiesta de cumpleaños de Marta, así que tienes que **comprar su regalo** antes de ir. En las notas no aparece ninguna otra tarea para ese día.
+Respuesta final: El sábado tienes la fiesta de cumpleaños de Marta. Según tus notas, tienes que comprarle un regalo, y como la fiesta es ese día, lo mejor es tenerlo listo antes.
 
-Otras tareas de la semana:
-- **Martes:** llamar al fontanero para arreglar el grifo de la cocina.
-- **Antes del viernes:** enviar la factura de marzo al cliente.
-- **Domingo:** reservar mesa para cenar.
-
-El regalo no tiene fecha límite, pero tendrás que comprarlo antes del sábado.
+No hay ninguna otra tarea apuntada para el sábado. El resto de las notas tiene otras fechas: la llamada al fontanero es el martes, la factura de marzo se envía antes del viernes y la reserva de mesa es para el domingo.
 ```
 
 El programa lee [`notes.txt`](notes.txt) y contesta con lo que dice. El texto exacto de la respuesta puede variar.

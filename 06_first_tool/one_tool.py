@@ -23,7 +23,7 @@ tools = [{
     },
 }]
 
-messages = [{"role": "user", "content": "Lee 06_first_tool/notes.txt y dime qué tengo que hacer el sábado."}]
+messages = [{"role": "user", "content": "Lee 06_first_tool/notes.txt y dime qué tengo que hacer el sábado. Responde en texto sencillo, sin negritas."}]
 response = client.messages.create(model=MODEL, max_tokens=500, tools=tools, messages=messages)
 
 if response.stop_reason == "tool_use":  # el modelo pide usar una herramienta
