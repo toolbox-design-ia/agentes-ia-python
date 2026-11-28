@@ -1,4 +1,0 @@
-{
-  "require_confirmation": ["save_memory", "delete_memory", "create_task",
-                            "complete_task", "delete_task", "read_file"]
-}

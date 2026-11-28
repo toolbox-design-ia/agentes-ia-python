@@ -2,42 +2,42 @@
 
 # Agentes de IA con Python — Código del libro
 
-Repositorio companion de **«Agentes de IA con Python»** (Henry Ramírez Reyes, serie INTELIGENCIA ARTIFICIAL, Toolbox Design).
+Repositorio del libro **«Agentes de IA con Python»** (Henry Ramírez Reyes, Toolbox Design), 2.ª edición.
 
-El código está organizado por capítulo en `capitulos/` y los tres proyectos completos en `proyectos/`. El Anexo A del libro explica, paso a paso y sin experiencia previa, cómo descargar este repositorio, crear el entorno y configurar las claves de API con límite de gasto.
+Aquí está todo el código del libro. Cada capítulo tiene una carpeta con el mismo número. Cada carpeta tiene un programa completo que arranca con un solo comando y un README con los pasos.
 
-**Regla del umbral:** los fragmentos de hasta 30 líneas están impresos íntegros en el libro; los archivos mayores viven aquí y el libro imprime el extracto que explica cada decisión. Los archivos `fragmentos.md` recogen los extractos impresos que forman parte de archivos mayores.
+**¿Primera vez?** Empieza por [`02_materials/`](02_materials/) y sigue en orden.
 
-## Tabla capítulo → código
+> **¿Tienes la 1.ª edición?** Su código sigue disponible en la etiqueta [`edicion-1`](https://github.com/toolbox-design-ia/agentes-ia-python/tree/edicion-1).
 
-Solo aparecen los capítulos con código propio; los de criterio o comparación de plataformas no generan carpeta. Los tres proyectos finales viven aparte porque cada uno integra material de varios capítulos.
+## Los 20 capítulos
 
-| Cap. | Título | Carpeta | Archivos |
-|---|---|---|---|
-| 01 | Qué es un agente de IA | `capitulos/01_que_es_un_agente_de_ia_del_c/` | 1 |
-| 03 | Python mínimo para agentes | `capitulos/03_python_minimo_para_agentes_l/` | 3 |
-| 04 | Tu primera conversación por código | `capitulos/04_tu_primera_conversacion_por/` | 3 |
-| 06 | Los agentes de Anthropic | `capitulos/06_los_agentes_de_anthropic_cla/` | 2 |
-| 07 | Los agentes de OpenAI | `capitulos/07_los_agentes_de_openai_agents/` | 3 |
-| 08 | Los agentes de Google | `capitulos/08_los_agentes_de_google_gemini/` | 7 |
-| 11 | El bucle del agente en cien líneas de Python | `capitulos/11_el_bucle_del_agente_en_cien/` | 1 |
-| 12 | Herramientas: darle manos al agente | `capitulos/12_herramientas_darle_manos_al/` | 3 |
-| 13 | Memoria: que el agente recuerde | `capitulos/13_memoria_que_el_agente_recuer/` | 6 |
-| 14 | RAG práctico | `capitulos/14_rag_practico_que_el_agente_c/` | 4 |
-| 15 | MCP: conectar tu agente a todo | `capitulos/15_mcp_conectar_tu_agente_a_tod/` | 1 |
-| 22 | Costes, límites y puesta en marcha | `capitulos/22_costes_limites_y_puesta_en_m/` | 5 |
-
-| Cap. | Proyecto | Carpeta | Punto de entrada |
-|---|---|---|---|
-| 23 | Proyecto 1: agente de investigación | `proyectos/01_research_agent/` | `research_agent.py` |
-| 24 | Proyecto 2: agente de automatización personal | `proyectos/02_personal_automation/` | `gmail_agent.py` |
-| 25 | Proyecto 3: tu asistente con MCP | `proyectos/03_mcp_assistant/` | `client.py + servidores` |
-
-Dentro de cada carpeta, el nombre de archivo corresponde a la sección del capítulo de la que sale, con un sufijo numérico cuando una misma sección imprime varios bloques.
+| Cap. | Título | Carpeta |
+|---|---|---|
+| 1 | Un chat responde, un agente actúa | [`01_chat_vs_agent/`](01_chat_vs_agent/) |
+| 2 | Descarga los materiales | [`02_materials/`](02_materials/) |
+| 3 | Prepara tu ordenador | [`03_setup/`](03_setup/) |
+| 4 | Tu primera conversación por código | [`04_first_conversation/`](04_first_conversation/) |
+| 5 | Entiende lo que te devuelve (JSON y errores) | [`05_json_and_errors/`](05_json_and_errors/) |
+| 6 | Dale manos: tu primera herramienta | [`06_first_tool/`](06_first_tool/) |
+| 7 | Déjalo trabajar solo: el bucle | [`07_agent_loop/`](07_agent_loop/) |
+| 8 | Herramientas que no se rompen | en preparación |
+| 9 | Que recuerde la conversación | en preparación |
+| 10 | Que recuerde mañana | en preparación |
+| 11 | Que lea tus documentos (RAG I) | en preparación |
+| 12 | Que responda citando la fuente (RAG II) | en preparación |
+| 13 | Conéctalo a todo (MCP) | en preparación |
+| 14 | Qué usar y cuándo | en preparación |
+| 15 | Que no te arruine | en preparación |
+| 16 | Más barato y más firme | en preparación |
+| 17 | Vigílalo | en preparación |
+| 18 | Tu investigador | en preparación |
+| 19 | Tu ayudante de correo | en preparación |
+| 20 | Tu asistente personal | en preparación |
 
 ## Un repositorio, tres ediciones
 
-Este repositorio es compartido por las ediciones en español, inglés y francés del libro. El código es único (identificadores en inglés); cada edición imprime los fragmentos con los comentarios en su idioma. Documentación: README y guías en los tres idiomas.
+Este repositorio es compartido por las ediciones en español, inglés y francés del libro. El código es único (identificadores en inglés); cada edición imprime los fragmentos con los comentarios en su idioma.
 
 ## Licencia
 
