@@ -1,27 +1,27 @@
-# Comprueba que tu ordenador está listo para los programas del libro.
+# Comprueba que el entorno está listo para los programas del libro.
 import os
 import sys
 
-problems = []  # aquí apuntamos todo lo que falte
+problems = []  # lista de lo que falta
 
 # 1. Versión de Python
 if sys.version_info < (3, 10):
-    problems.append("Tu Python es la " + sys.version.split()[0] + ". Necesitas la 3.10 o una más nueva.")
+    problems.append("Python " + sys.version.split()[0] + " found. Version 3.10 or newer is required.")
 
 # 2. Paquetes instalados
 try:
     import anthropic
     from dotenv import load_dotenv
 except ImportError:
-    problems.append("Faltan paquetes. Con el entorno activado, ejecuta: pip install -r requirements.txt")
+    problems.append("Missing packages. Activate the environment and run: pip install -r requirements.txt")
 
 # 3. Clave y modelo, leídos del archivo .env
 if not problems:
     load_dotenv()
     if not os.getenv("ANTHROPIC_API_KEY"):
-        problems.append("Falta la clave. Copia .env.example como .env y pega tu clave en ANTHROPIC_API_KEY=")
+        problems.append("Missing API key. Copy .env.example to .env and set ANTHROPIC_API_KEY=")
     if not os.getenv("MODEL"):
-        problems.append("Falta la línea MODEL= en el archivo .env (mira .env.example).")
+        problems.append("Missing MODEL= line in .env (see .env.example).")
 
 # 4. Una llamada mínima a Anthropic
 if not problems:
@@ -30,21 +30,21 @@ if not problems:
         client.messages.create(
             model=os.environ["MODEL"],
             max_tokens=20,
-            messages=[{"role": "user", "content": "Responde solo: ok"}],
+            messages=[{"role": "user", "content": "Reply only: ok"}],
         )
     except anthropic.AuthenticationError:
-        problems.append("Anthropic no acepta tu clave. Cópiala de nuevo en .env, sin espacios.")
+        problems.append("The API key was rejected. Copy it again into .env, without spaces.")
     except anthropic.NotFoundError:
-        problems.append("Anthropic no conoce el modelo '" + os.environ["MODEL"] + "'. Revisa MODEL en .env.")
+        problems.append("Unknown model '" + os.environ["MODEL"] + "'. Check MODEL in .env.")
     except anthropic.APIConnectionError:
-        problems.append("No consigo conectar con Anthropic. Revisa tu conexión a internet.")
+        problems.append("Cannot reach the API. Check the internet connection.")
     except anthropic.APIStatusError as error:
-        problems.append("Anthropic respondió con el error " + str(error.status_code) + ": " + error.message)
+        problems.append("The API returned error " + str(error.status_code) + ": " + error.message)
 
 if problems:
-    print("Todavía falta algo:")
+    print("Setup incomplete:")
     for problem in problems:
         print("- " + problem)
     sys.exit(1)
 
-print("Todo listo.")
+print("All set.")

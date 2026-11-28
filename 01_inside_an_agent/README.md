@@ -14,20 +14,20 @@ python 05_agent_loop/agent.py
 
 ## Qué debes ver
 
-Una línea «Paso» por cada vuelta del bucle, la respuesta final y un resumen con las llamadas al modelo y los tokens gastados. El texto exacto varía entre ejecuciones; la forma, no.
+Una línea «Step» por cada vuelta del bucle, la respuesta final y un resumen con las llamadas al modelo y los tokens gastados. El texto exacto varía entre ejecuciones; la forma, no.
 
 ## Cómo funciona
 
 Un agente son tres piezas:
 
 1. **Modelo**: decide el siguiente paso a partir de la conversación y de las herramientas disponibles.
-2. **Herramientas**: funciones de tu código que el modelo puede pedir (leer un archivo, consultar una API). El modelo no ejecuta nada: devuelve la petición y tu código decide si la cumple.
+2. **Herramientas**: funciones del programa que el modelo puede pedir (leer un archivo, consultar una API). El modelo no ejecuta nada: devuelve la petición y el programa decide si la cumple.
 3. **Bucle**: repite «llamar al modelo → ejecutar la herramienta pedida → devolverle el resultado» hasta que el modelo responde sin pedir nada.
 
 ```mermaid
 flowchart LR
     A[Tarea] --> B[Modelo]
-    B -->|pide una herramienta| C[Tu código la ejecuta]
+    B -->|pide una herramienta| C[El programa la ejecuta]
     C -->|resultado| B
     B -->|respuesta final| D[Fin]
 ```

@@ -11,7 +11,7 @@ TASK = "Estos son los archivos de la carpeta " + FOLDER + ". Hazme una lista de 
 
 # Paso 1 (código): listar la carpeta
 names = sorted(os.listdir(FOLDER))
-print("Paso 1: el código lista " + FOLDER)
+print("Step 1: the code lists " + FOLDER)
 
 # Paso 2 (código): leer todos los archivos, sin que el modelo decida cuáles
 documents = ""
@@ -20,19 +20,19 @@ for name in names:
     if os.path.isfile(path):
         with open(path, encoding="utf-8") as file:
             documents = documents + "--- " + name + " ---\n" + file.read() + "\n"
-print("Paso 2: el código lee " + str(len(names)) + " archivos")
+print("Step 2: the code reads " + str(len(names)) + " files")
 
 # Paso 3 (modelo): una sola llamada con todo el contenido
-print("Paso 3: llamada al modelo")
+print("Step 3: model call")
 response = client.messages.create(
     model=MODEL,
     max_tokens=1000,
     messages=[{"role": "user", "content": TASK + "\n\n" + documents}],
 )
-print("\nRespuesta final:")
+print("\nFinal answer:")
 for block in response.content:
     if block.type == "text":
         print(block.text)
 
 tokens = response.usage.input_tokens + response.usage.output_tokens
-print("\nResumen: 1 llamada al modelo, " + str(tokens) + " tokens en total.")
+print("\nSummary: 1 model call, " + str(tokens) + " tokens in total.")

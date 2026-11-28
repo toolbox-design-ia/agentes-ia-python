@@ -6,38 +6,42 @@
 
 ## Ejecútalo
 
-Con el entorno activo, desde la carpeta principal: `python 06_agent_vs_workflow/workflow.py` (la redacción de la respuesta varía entre ejecuciones)
+Con el entorno activo, desde la raíz del repositorio: `python 06_agent_vs_workflow/workflow.py` (la redacción de la respuesta varía entre ejecuciones)
 
 ## Qué debes ver
 
 ```
-Paso 1: el código lista 05_agent_loop/sample_folder
-Paso 2: el código lee 4 archivos
-Paso 3: llamada al modelo
+Step 1: the code lists 05_agent_loop/sample_folder
+Step 2: the code reads 4 files
+Step 3: model call
 
-Respuesta final:
+Final answer:
 Esta es tu lista para esta semana, con el archivo de donde sale cada cosa:
 
 Antes del jueves
-- Revisar el contrato (reunion_lunes.txt). Es un acuerdo que te tocaba a ti.
+- Revisar el contrato (reunion_lunes.txt)
 
-Durante la semana
-- Probar la nueva versión de la web y anotar los fallos (reunion_lunes.txt). Es una tarea de todo el equipo.
-- Pedir cita en el dentista (tareas.txt).
-- Imprimir los billetes del viaje a Sevilla (tareas.txt). Mejor hacerlo antes del sábado.
-- Comprar la entrada de la catedral de Sevilla (viaje_sevilla.txt).
+Esta semana, sin día fijo
+- Probar la nueva versión de la web y anotar los fallos (reunion_lunes.txt)
+- Pedir cita en el dentista (tareas.txt)
+- Imprimir los billetes del viaje a Sevilla (tareas.txt, y también relacionado con viaje_sevilla.txt)
+- Comprar la entrada de la catedral de Sevilla (viaje_sevilla.txt)
 
-Para el viernes
-- Pagar el seguro del coche (tareas.txt). Vence ese día.
+Viernes
+- Pagar el seguro del coche, que vence ese día (tareas.txt)
 
-Para el sábado
-- Viaje a Sevilla (viaje_sevilla.txt): tren a las 8:15 desde la estación central, y llevar el DNI. El hotel ya está reservado.
+Sábado
+- Viaje a Sevilla: tren a las 8:15 desde la estación central, y llevar el DNI. El hotel ya está reservado (viaje_sevilla.txt)
 
-Notas
-- Lucía enviará el presupuesto al cliente el miércoles (reunion_lunes.txt). No es tarea tuya, pero conviene tenerlo presente.
-- ideas.txt solo tiene ideas sin fecha (aprender a hacer pan, ordenar las fotos del año pasado, probar un curso de fotografía), así que no las he incluido en la lista de esta semana.
+Cosas que no son para ti esta semana
+- Lucía envía el presupuesto al cliente el miércoles (reunion_lunes.txt). Es tarea suya, pero quizá te interese saberlo.
 
-Resumen: 1 llamada al modelo, 911 tokens en total.
+Sin fecha, por si te sobra tiempo
+- Aprender a hacer pan, ordenar las fotos del año pasado y probar un curso de fotografía (ideas.txt). Son ideas sueltas, así que no las he incluido como tareas de la semana.
+
+Un consejo: como el seguro vence el viernes y el viaje es el sábado, conviene imprimir los billetes y comprar la entrada de la catedral a mitad de semana para no dejarlo todo para el final.
+
+Summary: 1 model call, 981 tokens in total.
 ```
 
 ## Comparación
@@ -47,7 +51,7 @@ Una ejecución real de cada programa, misma carpeta y misma tarea:
 | | `agent.py` | `workflow.py` |
 |---|---|---|
 | Llamadas al modelo | 6 | 1 |
-| Tokens totales | 5966 | 911 |
+| Tokens totales | 5908 | 981 |
 
 El agente gasta más porque cada vuelta reenvía el historial; el workflow envía el contenido una sola vez. Si los pasos se conocen de antemano, un workflow es más barato y predecible.
 

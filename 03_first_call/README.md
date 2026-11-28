@@ -9,7 +9,7 @@ Un **token** es cada fragmento en que el modelo divide el texto; es la unidad de
 
 ## Ejecútalo
 
-Con el entorno activo, desde la carpeta principal:
+Con el entorno activo, desde la raíz del repositorio:
 
 ```
 python 03_first_call/first_call.py
@@ -21,24 +21,24 @@ python 03_first_call/errors.py
 `first_call.py` (el texto varía entre ejecuciones):
 
 ```
-Texto: Un agente de IA es un sistema que percibe su entorno, toma decisiones y ejecuta acciones de forma autónoma para alcanzar un objetivo concreto, sin necesitar instrucciones detalladas en cada paso. A diferencia de un simple chatbot, puede planificar, usar herramientas (como buscadores, bases de datos o aplicaciones) y adaptarse según los resultados que obtiene.
+Text: Un agente de IA es un sistema de software que percibe su entorno, toma decisiones y ejecuta acciones de forma autónoma para alcanzar un objetivo concreto, sin necesitar instrucciones detalladas en cada paso. Suele apoyarse en modelos de lenguaje u otras técnicas de IA y puede usar herramientas (como buscadores, bases de datos o aplicaciones) para planificar y completar tareas complejas.
 stop_reason: end_turn
-Tokens de entrada: 26
-Tokens de salida: 144
+Input tokens: 26
+Output tokens: 154
 ```
 
 `errors.py`:
 
 ```
---- Error 1: clave inválida
+--- Error 1: invalid API key
 status_code: 401
-Mensaje: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'Invalid bearer token'}, 'request_id': 'req_011ChVrs5FksAeK8hfRMHFxg'}
+Message: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'Invalid bearer token'}, 'request_id': 'req_011ChVvQ7i4TMPzePhUSUYnF'}
 
---- Error 2: modelo inexistente
+--- Error 2: unknown model
 status_code: 404
-Mensaje: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: modelo-que-no-existe'}, 'request_id': 'req_011ChVrs67qwfrVCHidAVSvF'}
+Message: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: unknown-model'}, 'request_id': 'req_011ChVvQ8dcvruhvKg5BoDru'}
 
-401: credenciales · 404: recurso inexistente · 429: límite de peticiones · 5xx: fallo del servidor
+401: credentials · 404: not found · 429: rate limit · 5xx: server error
 ```
 
 ## Cómo funciona

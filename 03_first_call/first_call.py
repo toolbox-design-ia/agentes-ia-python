@@ -12,7 +12,7 @@ response = client.messages.create(
     messages=[{"role": "user", "content": "Explica en dos frases qué es un agente de IA."}],
 )
 
-print("Texto:", response.content[0].text)
+print("Text:", response.content[0].text)
 print("stop_reason:", response.stop_reason)
-print("Tokens de entrada:", response.usage.input_tokens)
-print("Tokens de salida:", response.usage.output_tokens)
+print("Input tokens:", response.usage.input_tokens)
+print("Output tokens:", response.usage.output_tokens)

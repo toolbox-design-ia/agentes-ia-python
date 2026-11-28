@@ -46,4 +46,4 @@ Pega la clave tras `ANTHROPIC_API_KEY=`, sin espacios ni comillas, y guarda con 
 python 02_setup/check_setup.py
 ```
 
-Debe responder `Todo listo.`
+Debe responder `All set.`

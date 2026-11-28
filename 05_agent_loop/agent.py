@@ -13,27 +13,27 @@ TASK = "Mira la carpeta 05_agent_loop/sample_folder y hazme una lista de lo que 
 
 def list_folder(path):  # herramienta 1: ver qué archivos hay
     if not os.path.isdir(path):
-        return "Error: no existe la carpeta " + path
+        return "Error: folder not found: " + path
     return "\n".join(os.listdir(path))
 
 
 def read_file(path):  # herramienta 2: leer un archivo
     if not os.path.isfile(path):
-        return "Error: no existe el archivo " + path
+        return "Error: file not found: " + path
     with open(path, encoding="utf-8") as file:
         return file.read()
 
 
 functions = {"list_folder": list_folder, "read_file": read_file}
 tools = [
-    {"name": "list_folder", "description": "Lista los archivos de la carpeta indicada en path.",
+    {"name": "list_folder", "description": "Lists the files in the folder given in path.",
      "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
-    {"name": "read_file", "description": "Lee el archivo de texto indicado en path y devuelve su contenido.",
+    {"name": "read_file", "description": "Reads the text file given in path and returns its content.",
      "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
 ]
 
 messages = [{"role": "user", "content": TASK}]
-print("Tarea:", TASK)
+print("Task:", TASK)
 finished = False
 calls = 0   # llamadas al modelo
 tokens = 0  # tokens totales (entrada + salida)
@@ -44,7 +44,7 @@ for step in range(1, MAX_STEPS + 1):  # el bucle
     tokens = tokens + response.usage.input_tokens + response.usage.output_tokens
 
     if response.stop_reason != "tool_use":  # ya no pide nada: terminó
-        print("\nRespuesta final:")
+        print("\nFinal answer:")
         for block in response.content:
             if block.type == "text":
                 print(block.text)
@@ -56,10 +56,10 @@ for step in range(1, MAX_STEPS + 1):  # el bucle
     for block in response.content:
         if block.type == "tool_use":
             path = block.input["path"]
-            print("Paso " + str(step) + ": el modelo pide " + block.name + "(" + path + ")")
+            print("Step " + str(step) + ": the model requests " + block.name + "(" + path + ")")
             results.append({"type": "tool_result", "tool_use_id": block.id, "content": functions[block.name](path)})
     messages.append({"role": "user", "content": results})
 
 if not finished:
-    print("Me detuve: llegué al tope de " + str(MAX_STEPS) + " pasos.")
-print("\nResumen: " + str(calls) + " llamadas al modelo, " + str(tokens) + " tokens en total.")
+    print("Stopped: reached the limit of " + str(MAX_STEPS) + " steps.")
+print("\nSummary: " + str(calls) + " model calls, " + str(tokens) + " tokens in total.")
