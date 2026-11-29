@@ -1,4 +1,4 @@
-# Dependencias de la Parte 1 (carpetas 01-07).
+# Dependencias de la Parte 1 (carpetas 01-06).
 # Se instalan con: pip install -r requirements.txt
 anthropic>=2.14
 python-dotenv>=1.2
