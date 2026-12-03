@@ -14,10 +14,10 @@ def text_of(response) -> str:
 
 
 def ask(client, prompt: str, effort: str | None = None, max_tokens: int = 2048) -> str:
-    """One call. With 'effort' it turns on the model's adaptive thinking."""
+    """One call. Claude 5 models think by default; 'effort' sets how much (low ... max)."""
     extra = {}
     if effort:
-        extra = {"thinking": {"type": "adaptive"}, "output_config": {"effort": effort}}
+        extra = {"output_config": {"effort": effort}}
     response = client.messages.create(
         model=os.environ["MODEL_STRONG"], max_tokens=max_tokens,
         messages=[{"role": "user", "content": prompt}], **extra,
@@ -30,7 +30,7 @@ def self_consistency(client, question: str, options: list[str], n: int = 5) -> t
     prompt = (f"{question}\n\nAnswer only with one of these options, without explanation: "
               + ", ".join(options))
     with ThreadPoolExecutor(max_workers=n) as pool:
-        votes = list(pool.map(lambda _: ask(client, prompt, max_tokens=50), range(n)))
+        votes = list(pool.map(lambda _: ask(client, prompt, max_tokens=1024), range(n)))
     count = Counter(v for v in votes if v in options)
     winner = count.most_common(1)[0][0] if count else "no agreement"
     return winner, count
