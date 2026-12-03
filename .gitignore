@@ -3,3 +3,12 @@
 __pycache__/
 *.log
 data/
+credentials.json
+token.json
+proyectos/02-automatizacion-personal/config.json
+proyectos/02-automatizacion-personal/memory.json
+proyectos/02-automatizacion-personal/runs.json
+proyectos/02-automatizacion-personal/informes/
+indice_vectorial/
+informe.md
+evidencias.json
