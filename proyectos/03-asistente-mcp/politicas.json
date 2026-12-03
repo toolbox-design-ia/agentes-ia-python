@@ -1,0 +1,14 @@
+{
+  "por_defecto": "confirmar",
+  "herramientas": {
+    "memoria__buscar_recuerdos": "libre",
+    "memoria__guardar_recuerdo": "confirmar",
+    "memoria__olvidar": "confirmar",
+    "tareas__listar_tareas": "libre",
+    "tareas__crear_tarea": "confirmar",
+    "tareas__completar_tarea": "confirmar",
+    "tareas__borrar_tarea": "bloqueada",
+    "archivos__listar_archivos": "libre",
+    "archivos__leer_archivo": "libre"
+  }
+}
