@@ -1,2 +1,2 @@
-# Capítulo 12 (LangGraph).
+# Chapter 12 (LangGraph).
 langgraph>=1.2.25

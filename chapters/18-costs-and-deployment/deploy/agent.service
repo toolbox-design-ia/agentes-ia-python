@@ -1,0 +1,18 @@
+# /etc/systemd/system/agent.service  - runs the agent once (chapter 18)
+[Unit]
+Description=Report agent
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=agent
+WorkingDirectory=/opt/agent
+EnvironmentFile=/opt/agent/.env
+ExecStart=/opt/agent/.venv/bin/python agent.py
+TimeoutStartSec=900
+# Process limits: if the agent runs away, the system cuts it off
+MemoryMax=1G
+CPUQuota=50%
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agent/data

@@ -1,5 +1,0 @@
-{
-  "memoria":  {"script": "servidores/memoria.py"},
-  "tareas":   {"script": "servidores/tareas.py"},
-  "archivos": {"script": "servidores/archivos.py", "env": {"CARPETA_NOTAS": "~/Documentos/asistente"}}
-}

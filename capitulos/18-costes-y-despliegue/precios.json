@@ -1,6 +1,0 @@
-{
-  "_nota": "Rellena con los precios vigentes de la página de cada proveedor (USD por millón de tokens) y la fecha de consulta.",
-  "_consultado": "AAAA-MM-DD",
-  "modelo-rapido-de-ejemplo": {"entrada": 1.0, "salida": 5.0, "lectura_cache": 0.1, "escritura_cache": 1.25},
-  "modelo-capaz-de-ejemplo": {"entrada": 5.0, "salida": 25.0, "lectura_cache": 0.25, "escritura_cache": 6.25}
-}

@@ -1,9 +1,0 @@
-{
-  "consulta_inicial": "in:inbox newer_than:7d",
-  "max_mensajes": 50,
-  "max_llamadas_modelo": 60,
-  "max_segundos": 600,
-  "categorias": ["urgente", "responder", "leer", "factura", "seguimiento", "ignorar"],
-  "carpeta_informes": "informes",
-  "borrador_para": null
-}

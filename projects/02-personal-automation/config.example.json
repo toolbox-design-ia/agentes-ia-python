@@ -1,0 +1,9 @@
+{
+  "initial_query": "in:inbox newer_than:7d",
+  "max_messages": 50,
+  "max_model_calls": 60,
+  "max_seconds": 600,
+  "categories": ["urgent", "reply", "read", "invoice", "follow_up", "ignore"],
+  "reports_folder": "reports",
+  "draft_to": null
+}

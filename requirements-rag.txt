@@ -1,4 +1,4 @@
-# Capítulo 8 (RAG). Instálalo además de requirements.txt.
+# Chapter 8 (RAG). Install it on top of requirements.txt.
 chromadb>=1.5
 pdfplumber>=0.11
 tiktoken>=0.14

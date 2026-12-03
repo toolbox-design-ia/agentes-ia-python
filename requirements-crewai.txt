@@ -1,3 +1,3 @@
-# Capítulo 12 (CrewAI). Usa un entorno virtual aparte: CrewAI exige mcp<2,
-# incompatible con el capítulo 9 y el proyecto 3.
+# Chapter 12 (CrewAI). Use a separate virtual environment: CrewAI requires mcp<2,
+# which breaks chapter 9 and project 3.
 crewai>=1.15.48

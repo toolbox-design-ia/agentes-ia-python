@@ -1,0 +1,5 @@
+{
+  "memory": {"script": "servers/memory.py"},
+  "tasks":  {"script": "servers/tasks.py"},
+  "files":  {"script": "servers/files.py", "env": {"NOTES_FOLDER": "~/Documents/assistant"}}
+}

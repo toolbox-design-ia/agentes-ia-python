@@ -1,4 +1,4 @@
-# Dependencias comunes (capítulos 2 a 7, 13 a 18, 22 y proyectos 1 y 2). Anexo A.
+# Common dependencies (chapters 2-7, 13-18, 22 and projects 1 and 2). See appendix A.
 anthropic>=2.16
 openai>=2.54
 google-genai>=2.34

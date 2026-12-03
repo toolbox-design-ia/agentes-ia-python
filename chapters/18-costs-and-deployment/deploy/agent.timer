@@ -1,0 +1,10 @@
+# /etc/systemd/system/agent.timer  - starts agent.service every day at 7:30
+[Unit]
+Description=Daily agent run
+
+[Timer]
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

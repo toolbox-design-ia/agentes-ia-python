@@ -1,0 +1,14 @@
+{
+  "default": "confirm",
+  "tools": {
+    "memory__search_memories": "allow",
+    "memory__save_memory": "confirm",
+    "memory__forget": "confirm",
+    "tasks__list_tasks": "allow",
+    "tasks__create_task": "confirm",
+    "tasks__complete_task": "confirm",
+    "tasks__delete_task": "block",
+    "files__list_files": "allow",
+    "files__read_file": "allow"
+  }
+}

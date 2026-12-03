@@ -1,0 +1,6 @@
+{
+  "_note": "Fill in the current prices from each provider's pricing page (USD per million tokens) and the date you checked them.",
+  "_checked": "YYYY-MM-DD",
+  "example-fast-model": {"input": 1.0, "output": 5.0, "cache_read": 0.1, "cache_write": 1.25},
+  "example-strong-model": {"input": 5.0, "output": 25.0, "cache_read": 0.25, "cache_write": 6.25}
+}
