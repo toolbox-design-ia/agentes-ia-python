@@ -48,6 +48,9 @@ DECISIONS: confirmed constraints and choices, with their reason.
 DISCARDED: what was already tried and did not work.
 PREFERENCES: format and style the user has asked for.
 Leave out what is already closed. Be literal with file names, functions and versions.
+The assistant also knew notes saved in earlier sessions, which are not shown here:
+treat what it took from them as known, not as invented.
+Write the summary in the language of the history.
 
 History:
 {history}"""
