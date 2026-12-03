@@ -12,10 +12,12 @@ from pathlib import Path
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from traced_agent import run_agent
+from traced_agent import run_agent  # adds the chapter 5 folder to sys.path
+import minimal_agent  # noqa: E402
 from tracing import Trace, read_trace, tools_used
 
 load_dotenv()
+SAMPLE_FOLDER = Path(__file__).resolve().parent / "sample"
 
 JUDGE_PROMPT = """Compare an agent's answer with the reference answer.
 Question: {question}
@@ -59,5 +61,7 @@ def evaluate(cases: list[dict], client, trace_path: Path) -> dict:
 
 if __name__ == "__main__":
     cases = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    # The agent always works on the same sample files, wherever you run the program from.
+    minimal_agent.ALLOWED_FOLDER = SAMPLE_FOLDER
     report = evaluate(cases, Anthropic(), Path("evaluation_trace.jsonl"))
     print(json.dumps(report, ensure_ascii=False, indent=2))
