@@ -1,0 +1,3 @@
+# Capítulo 9 y proyecto 3 (MCP). Necesita la versión 2 del SDK de MCP:
+# no lo instales en el mismo entorno que requirements-crewai.txt.
+mcp>=2.3

@@ -1,0 +1,4 @@
+# Capítulo 10 (SDK de agentes de Anthropic, OpenAI y Google).
+claude-agent-sdk>=0.2.172
+openai-agents>=0.26.2
+google-adk>=2.15

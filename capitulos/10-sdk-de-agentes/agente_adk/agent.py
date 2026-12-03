@@ -25,7 +25,7 @@ def contar_palabras(texto: str) -> dict:
 
 root_agent = Agent(
     name="asistente_editorial",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.6-flash"),
     instruction="Ayudas a revisar textos. Usa contar_palabras cuando te pidan una longitud. Responde en español.",
     tools=[contar_palabras],
 )
