@@ -27,10 +27,12 @@ SCHEMA = {"type": "object", "properties": {
     "required": ["category", "reason", "pending_action"], "additionalProperties": False}
 
 
-def classify(client, email: dict, cfg: dict, mem: dict) -> dict:
+def ignored_by_memory(email: dict, mem: dict) -> bool:
     sender = email["from"].lower()
-    if any(s.lower() in sender for s in mem["ignore_senders"]):  # memory rule, no model call
-        return {"category": "ignore", "reason": "sender is on the ignore list", "pending_action": ""}
+    return any(s.lower() in sender for s in mem["ignore_senders"])
+
+
+def classify(client, email: dict, cfg: dict, mem: dict) -> dict:
     prompt = (
         f"Classify this email into one of these categories: {', '.join(cfg['categories'])}.\n"
         f"Senders that matter to the user: {mem['important_senders']}\n"
@@ -92,8 +94,11 @@ def run(service, client, now=time.monotonic) -> str:
             incomplete = f"a limit was reached after {len(emails)} of {len(ids)} messages"
             break
         email = metadata(service, i)
-        email.update(classify(client, email, cfg, mem))
-        calls += 1
+        if ignored_by_memory(email, mem):  # memory rule: no model call, does not count toward the limit
+            email.update(category="ignore", reason="sender is on the ignore list", pending_action="")
+        else:
+            email.update(classify(client, email, cfg, mem))
+            calls += 1
         emails.append(email)
     text = report(emails, incomplete)
     folder = Path(state.BASE / cfg["reports_folder"])

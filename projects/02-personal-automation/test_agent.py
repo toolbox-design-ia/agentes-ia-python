@@ -88,3 +88,14 @@ def test_memory_ignores_without_model_and_limit_leaves_incomplete_report(tmp_pat
 
 def test_draft_only_with_confirmation():
     assert agent.offer_draft("x", "me@example.com", confirm=lambda _: "n") is None
+
+
+def test_ignored_senders_do_not_count_as_model_calls(tmp_path, monkeypatch):
+    prepare(tmp_path, monkeypatch, {"ignore_senders": ["promo.com"], "important_senders": [], "notes": []})
+    cfg = json.loads((tmp_path / "config.json").read_text()); cfg["max_model_calls"] = 1
+    (tmp_path / "config.json").write_text(json.dumps(cfg))
+    model = FakeModel()
+    calls = []
+    model.create = lambda **kw: calls.append(kw) or FakeModel().create(**kw)
+    text = agent.run(FakeGmail(["m2", "m2", "m1"]), model)
+    assert len(calls) == 1 and "Incomplete report" not in text and "3 new messages" in text
