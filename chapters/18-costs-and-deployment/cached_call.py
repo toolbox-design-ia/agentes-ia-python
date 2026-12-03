@@ -25,8 +25,8 @@ def ask(question: str) -> str:
     model = os.environ["MODEL_FAST"]
     r = client.messages.create(
         model=model, max_tokens=1024,
-        cache_control={"type": "ephemeral"},           # automatic caching of the stable prefix
-        system=SYSTEM,
+        # Breakpoint at the end of the system prompt, the part every question shares
+        system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": question}],
     )
     print(f"cache read: {r.usage.cache_read_input_tokens} | written: {r.usage.cache_creation_input_tokens} | uncached: {r.usage.input_tokens}")
