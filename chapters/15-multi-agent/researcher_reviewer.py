@@ -39,7 +39,8 @@ Write the claims in the language of the question."""
 REVIEWER_SYSTEM = """You check whether a claim is supported by a document.
 Assume the claim may be wrong. It is 'supported' only if the document
 says the same; 'partial' if it says something similar but narrower; 'not_supported' if it
-does not say it or says something else. Explain the reason in one sentence."""
+does not say it or says something else. Explain the reason in one sentence,
+in the language of the claim."""
 
 
 def call(client, system, content, schema, model):
