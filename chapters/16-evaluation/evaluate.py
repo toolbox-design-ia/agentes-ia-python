@@ -25,7 +25,7 @@ Does the answer say the same as the reference, without adding false information?
 
 
 def judge(client, question: str, reference: str, answer: str) -> bool:
-    r = client.messages.create(model=os.environ["MODEL_FAST"], max_tokens=5, messages=[{
+    r = client.messages.create(model=os.environ["MODEL_FAST"], max_tokens=1024, messages=[{
         "role": "user", "content": JUDGE_PROMPT.format(question=question, reference=reference, answer=answer)}])
     return "".join(b.text for b in r.content if b.type == "text").strip().upper().startswith("YES")
 
