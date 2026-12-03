@@ -1,0 +1,18 @@
+# /etc/systemd/system/agente.service  — ejecuta el agente una vez (capítulo 18)
+[Unit]
+Description=Agente de informes
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=agente
+WorkingDirectory=/opt/agente
+EnvironmentFile=/opt/agente/.env
+ExecStart=/opt/agente/.venv/bin/python agente.py
+TimeoutStartSec=900
+# Límites del proceso: si el agente se descontrola, el sistema lo corta
+MemoryMax=1G
+CPUQuota=50%
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agente/datos

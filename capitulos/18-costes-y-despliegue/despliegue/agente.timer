@@ -1,0 +1,10 @@
+# /etc/systemd/system/agente.timer  — lanza agente.service cada día a las 7:30
+[Unit]
+Description=Ejecución diaria del agente
+
+[Timer]
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
