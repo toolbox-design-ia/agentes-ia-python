@@ -32,6 +32,8 @@ def ask(question: str) -> str:
     print(f"cache read: {r.usage.cache_read_input_tokens} | written: {r.usage.cache_creation_input_tokens} | uncached: {r.usage.input_tokens}")
     if model in PRICES:  # records the cost if the model is in prices.json
         usage_log.record("manual", model, r.usage)
+    else:
+        print(f"[{model} is not in prices.json: this call is not in usage.jsonl and does not count toward the cap]")
     return "".join(b.text for b in r.content if b.type == "text")
 
 
