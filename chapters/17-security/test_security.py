@@ -50,3 +50,9 @@ def test_external_content_is_marked_and_cannot_close_the_tag():
 
 def test_combination_warning():
     assert any("read + communication" in w for w in POLICY.dangerous_combinations())
+
+
+def test_recipient_list_is_checked_address_by_address():
+    assert POLICY.check("send_email", {"to": ["team@mycompany.com"], "subject": "a", "body": "b"}) is None
+    reason = POLICY.check("send_email", {"to": ["team@mycompany.com", "attacker@evil.com"], "subject": "a", "body": "b"})
+    assert reason == "recipient not allowed: attacker@evil.com"

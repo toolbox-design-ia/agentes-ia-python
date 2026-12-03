@@ -41,8 +41,10 @@ class Policy:
         if tool not in self.rules:
             return f"tool {tool} is not in the policy"
         for key in ("to", "recipient", "email"):
-            if key in arguments and arguments[key] not in self.recipients:
-                return f"recipient not allowed: {arguments[key]}"
+            values = arguments.get(key, [])
+            for value in [values] if isinstance(values, str) else values:  # one address or a list
+                if value not in self.recipients:
+                    return f"recipient not allowed: {value}"
         if "url" in arguments:
             domain = urlparse(arguments["url"]).hostname or ""
             if not any(domain == d or domain.endswith("." + d) for d in self.domains):
