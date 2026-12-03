@@ -12,7 +12,7 @@ headers = {
 }
 payload = {
     "model": os.environ["MODEL_FAST"],
-    "max_tokens": 256,
+    "max_tokens": 1024,
     "messages": [{"role": "user", "content": "What is an AI agent?"}],
 }
 
@@ -27,4 +27,6 @@ except requests.exceptions.HTTPError:
 except requests.exceptions.ConnectionError:
     print("Could not connect. Check your connection and the URL.")
 else:
-    print(data["content"][0]["text"])
+    for block in data["content"]:
+        if block["type"] == "text":
+            print(block["text"])
