@@ -2,6 +2,7 @@
 
 Lo arranca el cliente (o Claude Code) como proceso hijo y habla con él por stdio.
 """
+import re
 from datetime import date
 from pathlib import Path
 
@@ -16,7 +17,8 @@ mcp = MCPServer("notas")
 @mcp.tool()
 def crear_nota(titulo: str, texto: str) -> str:
     """Guarda una nota de texto con un título. Devuelve el nombre del archivo creado."""
-    nombre = f"{date.today()}-{titulo.lower().replace(' ', '-')}.md"
+    limpio = re.sub(r"[^\w-]+", "-", titulo.lower()).strip("-") or "nota"  # sin barras ni puntos
+    nombre = f"{date.today()}-{limpio}.md"
     (CARPETA / nombre).write_text(f"# {titulo}\n\n{texto}\n", encoding="utf-8")
     return f"Nota guardada en {nombre}"
 
