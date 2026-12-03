@@ -64,7 +64,8 @@ def summarize(client, messages: list[dict]) -> str:
 
 
 def compact_if_needed(client, conn, session: str, history: list[dict]) -> list[dict]:
-    if sum(len(m["content"]) for m in history) <= MAX_HISTORY_CHARS:
+    # With RECENT_TURNS messages or fewer there is nothing older to summarize.
+    if len(history) <= RECENT_TURNS or sum(len(m["content"]) for m in history) <= MAX_HISTORY_CHARS:
         return history
     old, recent = history[:-RECENT_TURNS], history[-RECENT_TURNS:]
     summary = summarize(client, old)
